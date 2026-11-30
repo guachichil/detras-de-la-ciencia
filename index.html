@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detrás de la Ciencia — Documentales, Libros, Ideas y Técnica</title>
+  <style>
+    :root {
+      --bg: #f5f6f7;
+      --paper: #ffffff;
+      --ink: #111827;
+      --muted: #526071;
+      --line: #d8dee6;
+      --accent: #0f4c5c;
+      --accent-soft: #eef5f7;
+      --dark: #0b131e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      background: var(--dark);
+      color: #e5e7eb;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+    }
+
+    .topbar-inner,
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    header.site-header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    nav.nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    nav.nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      padding: 36px 20px 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kicker {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .hero-main h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-main p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    .hero-media {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+    }
+
+    .photo-slot {
+      position: relative;
+      min-height: 270px;
+      flex: 1;
+      background:
+        linear-gradient(135deg, rgba(15, 76, 92, 0.55), rgba(11, 19, 30, 0.88)),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255,255,255,0.04) 0px,
+          rgba(255,255,255,0.04) 1px,
+          transparent 1px,
+          transparent 28px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,0.04) 0px,
+          rgba(255,255,255,0.04) 1px,
+          transparent 1px,
+          transparent 28px
+        );
+      display: flex;
+      align-items: flex-end;
+      padding: 22px;
+    }
+
+    .photo-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+    }
+
+    .photo-caption {
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo-caption span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .photo-caption strong {
+      font-size: 1.15rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .photo-caption small {
+      color: #cbd5e1;
+      font-size: 0.85rem;
+    }
+
+    section.block {
+      padding: 28px 20px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    article.story-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-thumb {
+      height: 170px;
+      background: #e2e8f0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .story-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-body {
+      padding: 18px 20px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .story-body h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      line-height: 1.3;
+    }
+
+    .story-body p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .story-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .story-link:hover { color: var(--accent); }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .pillar {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--ink);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .pillar strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .pillar span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 28px;
+      background: var(--dark);
+      color: #cbd5e1;
+      padding: 26px 20px;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Detrás de la Ciencia · Documentales, Lecturas y Bitácora</span>
+      <span>Libros · Psicología · Filosofía · Historia · Ingeniería y Sistemas</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">DC</div>
+        <div>
+          <span class="brand-title">Detrás de la Ciencia</span>
+          <span class="brand-sub">Exploración de libros, ideas, historia y procesos técnicos</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#documentales">Documentales y Notas</a>
+        <a href="./cimentaciones/">Calculadora Geotécnica</a>
+        <a href="#temas">Temas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-main">
+          <div>
+            <span class="kicker">Revista y Archivo Abierto</span>
+            <h1>Lo que hay detrás de los libros, las ideas y el mundo real.</h1>
+            <p>
+              Un espacio editorial donde reunimos documentales, reseñas y notas de libros de
+              múltiples temas —psicología, filosofía, historia, ciencia y técnica— junto con
+              herramientas prácticas y registros de aprendizaje continuo.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a href="./CIMENTACIONES/index.html" class="btn btn-primary">Abrir Calculadora de Cimentaciones</a>
+            <a href="#documentales" class="btn btn-ghost">Ver Documentales y Notas</a>
+          </div>
+        </div>
+
+       <div class="hero-media">
+          <div class="photo-slot">
+            <img src="./imagenes/imagenes portada/calle-pueblo.jpg" alt="Calle tradicional en un pueblo con edificios y personas">
+            <div class="photo-caption">
+              <span>Reportaje Destacado</span>
+              <strong>De las ideas y los libros a la práctica</strong>
+              <small>Crónicas visuales, análisis de lecturas y desarrollos técnicos documentados paso a paso.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="documentales" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2>Documentales, Lecturas y Herramientas</h2>
+          <span>Publicaciones con imágenes, contexto y desarrollo</span>
+        </div>
+
+        <div class="cards-grid">
+          <article class="story-card">
+            <div class="story-thumb">
+              <img src="./imagenes/imagenes cimentaciones/zapata-aislada.jpg" alt="Zapata aislada y cimentaciones superficiales">
+            </div>
+            <div class="story-body">
+            <span class="tag">Ingeniería · Herramienta</span>
+                <h3>Calculadora de Cimentaciones Superficiales</h3>
+                <p>
+                  Geometría equivalente, coeficientes de Brinch-Hansen, nivel freático,
+                  correlaciones SPT y barrido de anchos con exportación CSV e impresión.
+                </p>
+              </div>
+              <a href="./CIMENTACIONES/index.html" class="story-link">Ir a la calculadora →</a>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div class="story-thumb">
+              <!-- <img src="./imagenes/documental-01.jpg" alt="Documental o lectura"> -->
+              <span>Espacio para foto · Documental / Libro</span>
+            </div>
+            <div class="story-body">
+              <div>
+                <span class="tag">Libros · Psicología y Filosofía</span>
+                <h3>Notas de lectura y pensamiento crítico</h3>
+                <p>
+                  Espacio para documentar ideas clave de libros, conducta humana, filosofía,
+                  historia y cómo se conectan con la vida y el trabajo diario.
+                </p>
+              </div>
+              <a href="#temas" class="story-link">Explorar temas →</a>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div class="story-thumb">
+              <!-- <img src="./imagenes/documental-02.jpg" alt="Próximo documental"> -->
+              <span>Espacio para foto · Próximo Documental</span>
+            </div>
+            <div class="story-body">
+              <div>
+                <span class="tag">Documental · En Preparación</span>
+                <h3>Nuevas entregas visuales y de campo</h3>
+                <p>
+                  Próximos reportajes ilustrados sobre historia, procesos técnicos,
+                  experimentos, modelos y aprendizajes de diversos temas.
+                </p>
+              </div>
+              <a href="#documentales" class="story-link">Próximamente</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="temas" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2>Temas que se Irán Publicando</h2>
+          <span>Un archivo abierto a múltiples disciplinas y lecturas</span>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <strong>Libros y Lecturas</strong>
+            <span>Resúmenes, conceptos centrales, conexiones entre autores y notas de estudio.</span>
+          </div>
+          <div class="pillar">
+            <strong>Psicología y Filosofía</strong>
+            <span>Procesos mentales, toma de decisiones, ética, sentido y reflexión humana.</span>
+          </div>
+          <div class="pillar">
+            <strong>Historia y Cultura</strong>
+            <span>Contextos, transformaciones sociales, cómo surgieron ideas y sistemas.</span>
+          </div>
+          <div class="pillar">
+            <strong>Ciencia, Técnica y Apps</strong>
+            <span>Cálculo, estructuras, mantenimiento, modelado y herramientas interactivas.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>Detrás de la Ciencia</strong> — Documentales, libros, ideas y práctica técnica.</div>
+      <div>Archivo en evolución · Listo para publicar en GitHub Pages</div>
+    </div>
+  </footer>
+
+</body>
+</html>

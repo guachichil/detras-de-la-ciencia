@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño de Cimentaciones Superficiales — Guía Herrera Rodríguez</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2b547e;
+      --accent: #0d9488;
+      --secondary: #475569;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-tx: #166534;
+      --warn-bg: #fef3c7;
+      --warn-tx: #92400e;
+      --bad-bg: #fee2e2;
+      --bad-tx: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 22px 26px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.92rem; }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-export {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-export:hover { background: rgba(255, 255, 255, 0.24); }
+    .meta-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .meta-bar .field { margin-bottom: 0; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary-light); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-calc {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn-calc:hover { filter: brightness(0.95); }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-sub {
+      background: #f8fafc;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sub:hover { background: #e2e8f0; }
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .result-item:last-child { border-bottom: none; }
+    .result-val { font-weight: 700; color: var(--primary); }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-top: 12px;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-tx); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-tx); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-tx); }
+    .note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 12px;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.86rem;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th {
+      background: #f8fafc;
+      color: var(--primary);
+      text-align: center;
+    }
+    td:first-child, th:first-child { text-align: center; }
+    .cumple { background: var(--ok-bg); color: var(--ok-tx); font-weight: 700; }
+    .no-cumple { background: var(--bad-bg); color: var(--bad-tx); font-weight: 700; }
+
+    #print-header { display: none; }
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      .app { max-width: 100%; }
+      header, .tabs, .btn-calc, .btn-row, .header-actions { display: none !important; }
+      #print-header {
+        display: block;
+        border-bottom: 2px solid #1e3a5f;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+      #print-header h1 { margin: 0 0 4px; font-size: 16pt; color: #1e3a5f; }
+      #print-header p { margin: 0; font-size: 9.5pt; color: #334155; }
+      .meta-bar { border: 1px solid #94a3b8; margin-bottom: 14px; }
+      .meta-bar input { border: none; padding: 2px 0; font-weight: 700; }
+      .panel { display: block !important; page-break-inside: avoid; margin-bottom: 16px; }
+      .card { box-shadow: none; border: 1px solid #94a3b8; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div id="print-header">
+    <h1>MEMORIA DE CÁLCULO — CIMENTACIONES SUPERFICIALES</h1>
+    <p>Metodología: Guía de cálculo y diseño de cimentaciones superficiales (Vol. 1) — Fernando Herrera Rodríguez</p>
+  </div>
+
+  <header>
+    <div>
+      <h1>Calculadora de Cimentaciones Superficiales</h1>
+      <p>Basada en <em>Cimentaciones Superficiales (Vol. 1)</em> — Fernando Herrera Rodríguez (Cap. 4 a 7)</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-export" onclick="exportarCSVCompleto()">Exportar CSV (Excel / Sheets)</button>
+      <button class="btn-export" onclick="imprimirMemoria()">Imprimir / Guardar PDF</button>
+    </div>
+  </header>
+
+  <div class="meta-bar">
+    <div class="field">
+      <label>Proyecto / Obra</label>
+      <input type="text" id="meta-proyecto" value="Cimentación Edificio — Revisión Preliminar">
+    </div>
+    <div class="field">
+      <label>Elemento / Eje</label>
+      <input type="text" id="meta-elemento" value="Zapata Z-1">
+    </div>
+    <div class="field">
+      <label>Calculista / Responsable</label>
+      <input type="text" id="meta-autor" value="León Ingeniería y Construcción">
+    </div>
+    <div class="field">
+      <label>Fecha</label>
+      <input type="date" id="meta-fecha">
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="verTab('m1', this)">1. Geometría Equivalente</button>
+    <button class="tab-btn" onclick="verTab('m2', this)">2. Brinch-Hansen y Agua</button>
+    <button class="tab-btn" onclick="verTab('m3', this)">3. SPT, Arcillas y Rocas</button>
+    <button class="tab-btn" onclick="verTab('m4', this)">4. Rango de Anchos (Cap. 7)</button>
+  </div>
+
+  <!-- MODULO 1 -->
+  <section id="m1" class="panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>1. Datos de Geometría y Carga (Cap. 4)</h2>
+        <div class="field">
+          <label>Forma de la cimentación</label>
+          <select id="m1-forma" onchange="toggleFormaM1()">
+            <option value="rect">Rectangular (B × L)</option>
+            <option value="circ">Circular (Radio R)</option>
+          </select>
+        </div>
+        <div id="m1-rect-fields">
+          <div class="row-2">
+            <div class="field">
+              <label>Ancho B (m)</label>
+              <input type="number" id="m1-B" step="0.05" value="1.50">
+            </div>
+            <div class="field">
+              <label>Largo L (m)</label>
+              <input type="number" id="m1-L" step="0.05" value="2.00">
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Excentricidad e_B (m)</label>
+              <input type="number" id="m1-eB" step="0.01" value="0.10">
+            </div>
+            <div class="field">
+              <label>Excentricidad e_L (m)</label>
+              <input type="number" id="m1-eL" step="0.01" value="0.00">
+            </div>
+          </div>
+        </div>
+        <div id="m1-circ-fields" style="display:none;">
+          <div class="row-2">
+            <div class="field">
+              <label>Radio R (m)</label>
+              <input type="number" id="m1-R" step="0.05" value="1.20">
+            </div>
+            <div class="field">
+              <label>Excentricidad e (m)</label>
+              <input type="number" id="m1-eCirc" step="0.01" value="0.20">
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Carga vertical total actuante V (kN)</label>
+          <input type="number" id="m1-V" step="10" value="450">
+        </div>
+        <button class="btn-calc" onclick="calcM1()">Calcular Geometría Equivalente</button>
+      </div>
+
+      <div class="card">
+        <h2>Resultados — Geometría Equivalente</h2>
+        <div id="m1-out"></div>
+        <div class="btn-row">
+          <button class="btn-sub" onclick="enviarAModulo2()">Pasar B*, L* y Pv a Módulo 2 →</button>
+          <button class="btn-sub" onclick="exportarCSVModulo('m1')">Descargar CSV Módulo 1</button>
+        </div>
+        <div class="note">
+          Para cimentaciones rectangulares se aplican B* = B − 2·e_B y L* = L − 2·e_L. Para circulares se interpola la relación e/R de la tabla del Capítulo 4 (e/R de 0.00 a 0.90).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULO 2 -->
+  <section id="m2" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>2. Parámetros de Suelo, Agua y Carga (Cap. 5 y 6)</h2>
+        <div class="field">
+          <label>Hipótesis de cálculo</label>
+          <select id="m2-hipotesis" onchange="toggleHipM2()">
+            <option value="drenado">Con drenaje / Largo plazo (c', φ')</option>
+            <option value="corto">Sin drenaje / Corto plazo (φ = 0, c = Su)</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Ancho equivalente B* (m)</label>
+            <input type="number" id="m2-Bs" step="0.05" value="1.30">
+          </div>
+          <div class="field">
+            <label>Largo equivalente L* (m)</label>
+            <input type="number" id="m2-Ls" step="0.05" value="2.00">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Profundidad D (m)</label>
+            <input type="number" id="m2-D" step="0.05" value="1.50">
+          </div>
+          <div class="field">
+            <label id="m2-lbl-phi">Ángulo φ (grados)</label>
+            <input type="number" id="m2-phi" step="1" value="30">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label id="m2-lbl-c">Cohesión c o Su (kN/m²)</label>
+            <input type="number" id="m2-c" step="1" value="10">
+          </div>
+          <div class="field">
+            <label>Inclinación carga δ (grados)</label>
+            <input type="number" id="m2-delta" step="1" value="0">
+          </div>
+        </div>
+        <div class="field">
+          <label>Condición de nivel freático (Cap. 5)</label>
+          <select id="m2-nf" onchange="toggleNfM2()">
+            <option value="dw_gt_B">NF por debajo de la zona de rotura (dw &gt; B)</option>
+            <option value="dw_0">NF en la base del cimiento (dw = 0)</option>
+            <option value="superficie">NF en la superficie del terreno</option>
+            <option value="filtracion">Régimen de filtración ascendente</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>γ_aparente / γ_sat (kN/m³)</label>
+            <input type="number" id="m2-gamma" step="0.5" value="19">
+          </div>
+          <div class="field">
+            <label>γ_agua γ_w (kN/m³)</label>
+            <input type="number" id="m2-gw" step="0.1" value="9.81">
+          </div>
+        </div>
+        <div id="m2-grad-field" class="field" style="display:none;">
+          <label>Gradiente hidráulico i (filtración ascendente)</label>
+          <input type="number" id="m2-grad" step="0.05" value="0.20">
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Presión actuante Pv (kN/m²)</label>
+            <input type="number" id="m2-Pv" step="5" value="120">
+          </div>
+          <div class="field">
+            <label>Factor de seguridad mínimo FS</label>
+            <input type="number" id="m2-FS" step="0.1" value="3.0">
+          </div>
+        </div>
+        <button class="btn-calc" onclick="calcM2()">Calcular Capacidad de Carga</button>
+      </div>
+
+      <div class="card">
+        <h2>Resultados — Brinch-Hansen y Verificación</h2>
+        <div id="m2-out"></div>
+        <div class="btn-row">
+          <button class="btn-sub" onclick="exportarCSVModulo('m2')">Descargar CSV Módulo 2</button>
+          <button class="btn-sub" onclick="imprimirMemoria()">Imprimir Memoria PDF</button>
+        </div>
+        <div class="note">
+          Referencias: Coeficientes de Prandtl (Eq. 8–10), forma de De Beer (Eq. 11–13), inclinación (Eq. 14–17), agua (Cap. 5) y factores orientativos FS &gt; 3.0 (largo plazo) / FS &gt; 2.4 (corto plazo, Cap. 6).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULO 3 -->
+  <section id="m3" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>3. Arenas con SPT (Meyerhof) y Suelos/Rocas</h2>
+        <div class="field">
+          <label>Método de estimación rápida</label>
+          <select id="m3-tipo" onchange="toggleTipoM3()">
+            <option value="spt">Arenas — Ensayo SPT (Meyerhof, Cap. 5)</option>
+            <option value="qu">Arcillas firmes y rocas — Compresión simple qu</option>
+          </select>
+        </div>
+        <div id="m3-spt-box">
+          <div class="row-2">
+            <div class="field">
+              <label>Índice N medio (SPT)</label>
+              <input type="number" id="m3-N" step="1" value="18">
+            </div>
+            <div class="field">
+              <label>Presión efectiva σ'v al nivel SPT (kPa)</label>
+              <input type="number" id="m3-sigv" step="10" value="100">
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Ancho equivalente B* (m, máx. 5 m)</label>
+              <input type="number" id="m3-Bspt" step="0.1" value="1.50">
+            </div>
+            <div class="field">
+              <label>Profundidad D (m, D ≤ B*)</label>
+              <input type="number" id="m3-Dspt" step="0.1" value="1.00">
+            </div>
+          </div>
+        </div>
+        <div id="m3-qu-box" style="display:none;">
+          <div class="row-2">
+            <div class="field">
+              <label>Resistencia compresión simple qu (kg/cm²)</label>
+              <input type="number" id="m3-qu" step="0.2" value="2.5">
+            </div>
+            <div class="field">
+              <label>Factor ρ (0.10 – 0.60)</label>
+              <input type="number" id="m3-rho" step="0.05" value="0.40">
+            </div>
+          </div>
+        </div>
+        <button class="btn-calc" onclick="calcM3()">Calcular Carga Admisible</button>
+      </div>
+
+      <div class="card">
+        <h2>Resultados — Correlaciones de Campo</h2>
+        <div id="m3-out"></div>
+        <div class="btn-row">
+          <button class="btn-sub" onclick="exportarCSVModulo('m3')">Descargar CSV Módulo 3</button>
+          <button class="btn-sub" onclick="imprimirMemoria()">Imprimir Memoria PDF</button>
+        </div>
+        <div class="note">
+          En SPT (Meyerhof) se corrige N por sobrecarga respecto a 100 kPa (tope N_corr ≤ 50) para asiento &lt; 25.4 mm (1"). En rocas se incluyen referencias de DIN 1054 y Código Británico n.º 4.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULO 4 -->
+  <section id="m4" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>4. Barrido de Anchos B (Inspirado en Cap. 7)</h2>
+        <div class="row-2">
+          <div class="field">
+            <label>B inicial (m)</label>
+            <input type="number" id="m4-Bmin" step="0.1" value="0.80">
+          </div>
+          <div class="field">
+            <label>B final (m)</label>
+            <input type="number" id="m4-Bmax" step="0.1" value="2.00">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Paso ΔB (m)</label>
+            <input type="number" id="m4-paso" step="0.05" value="0.20">
+          </div>
+          <div class="field">
+            <label>Relación L / B</label>
+            <input type="number" id="m4-LB" step="0.1" value="1.0">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Profundidad D (m)</label>
+            <input type="number" id="m4-D" step="0.1" value="1.50">
+          </div>
+          <div class="field">
+            <label>Carga vertical V (kN)</label>
+            <input type="number" id="m4-V" step="10" value="400">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Cohesión c' (kN/m²)</label>
+            <input type="number" id="m4-c" step="1" value="10">
+          </div>
+          <div class="field">
+            <label>Ángulo φ' (grados)</label>
+            <input type="number" id="m4-phi" step="1" value="30">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Peso específico γ (kN/m³)</label>
+            <input type="number" id="m4-gamma" step="0.5" value="19">
+          </div>
+          <div class="field">
+            <label>Factor de seguridad requerido FS</label>
+            <input type="number" id="m4-FS" step="0.1" value="3.0">
+          </div>
+        </div>
+        <button class="btn-calc" onclick="calcM4()">Evaluar Rango de Anchos</button>
+      </div>
+
+      <div class="card">
+        <h2>Resultados — Tabla Comparativa de Dimensionamiento</h2>
+        <div id="m4-resumen"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>B (m)</th>
+                <th>Pv (kN/m²)</th>
+                <th>q_h (kN/m²)</th>
+                <th>q_adm (kN/m²)</th>
+                <th>FS real</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="m4-tbody"></tbody>
+          </table>
+        </div>
+        <div class="btn-row">
+          <button class="btn-sub" onclick="exportarCSVModulo('m4')">Descargar Tabla CSV</button>
+          <button class="btn-sub" onclick="imprimirMemoria()">Imprimir Memoria PDF</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const TABLA_CIRCULAR = [
+    [0.00, 1.73, 1.81],
+    [0.10, 1.54, 1.77],
+    [0.20, 1.37, 1.71],
+    [0.30, 1.19, 1.64],
+    [0.40, 1.01, 1.56],
+    [0.50, 0.83, 1.46],
+    [0.60, 0.66, 1.35],
+    [0.70, 0.48, 1.23],
+    [0.80, 0.24, 1.13],
+    [0.90, 0.11, 1.00]
+  ];
+
+  const estadoResultados = { m1: {}, m2: {}, m3: {}, m4: [] };
+
+  document.getElementById('meta-fecha').valueAsDate = new Date();
+
+  function verTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleFormaM1() {
+    const esCirc = document.getElementById('m1-forma').value === 'circ';
+    document.getElementById('m1-rect-fields').style.display = esCirc ? 'none' : 'block';
+    document.getElementById('m1-circ-fields').style.display = esCirc ? 'block' : 'none';
+  }
+
+  function toggleHipM2() {
+    const corto = document.getElementById('m2-hipotesis').value === 'corto';
+    document.getElementById('m2-lbl-phi').innerText = corto ? 'Ángulo φ (fijado en 0°)' : 'Ángulo φ (grados)';
+    document.getElementById('m2-phi').disabled = corto;
+    if (corto) document.getElementById('m2-phi').value = 0;
+    document.getElementById('m2-lbl-c').innerText = corto ? 'Resistencia sin drenaje Su (kN/m²)' : 'Cohesión c (kN/m²)';
+  }
+
+  function toggleNfM2() {
+    const nf = document.getElementById('m2-nf').value;
+    document.getElementById('m2-grad-field').style.display = nf === 'filtracion' ? 'block' : 'none';
+  }
+
+  function toggleTipoM3() {
+    const esSpt = document.getElementById('m3-tipo').value === 'spt';
+    document.getElementById('m3-spt-box').style.display = esSpt ? 'block' : 'none';
+    document.getElementById('m3-qu-box').style.display = esSpt ? 'none' : 'block';
+  }
+
+  function interpolarCircular(rel) {
+    if (rel <= 0) return { bRatio: 1.73, lRatio: 1.81 };
+    if (rel >= 0.90) return { bRatio: 0.11, lRatio: 1.00 };
+    for (let i = 0; i < TABLA_CIRCULAR.length - 1; i++) {
+      const [x0, b0, l0] = TABLA_CIRCULAR[i];
+      const [x1, b1, l1] = TABLA_CIRCULAR[i + 1];
+      if (rel >= x0 && rel <= x1) {
+        const t = (rel - x0) / (x1 - x0);
+        return {
+          bRatio: b0 + t * (b1 - b0),
+          lRatio: l0 + t * (l1 - l0)
+        };
+      }
+    }
+    return { bRatio: 0.11, lRatio: 1.00 };
+  }
+
+  function calcM1() {
+    const forma = document.getElementById('m1-forma').value;
+    const V = parseFloat(document.getElementById('m1-V').value) || 0;
+    let Bs = 0, Ls = 0, extraHtml = '';
+
+    if (forma === 'rect') {
+      const B = parseFloat(document.getElementById('m1-B').value) || 0;
+      const L = parseFloat(document.getElementById('m1-L').value) || 0;
+      const eB = parseFloat(document.getElementById('m1-eB').value) || 0;
+      const eL = parseFloat(document.getElementById('m1-eL').value) || 0;
+      Bs = Math.max(0.01, B - 2 * eB);
+      Ls = Math.max(0.01, L - 2 * eL);
+      extraHtml = `
+        <div class="result-item"><span>Ancho efectivo B*</span><span class="result-val">${Bs.toFixed(3)} m</span></div>
+        <div class="result-item"><span>Largo efectivo L*</span><span class="result-val">${Ls.toFixed(3)} m</span></div>
+      `;
+    } else {
+      const R = parseFloat(document.getElementById('m1-R').value) || 0;
+      const e = parseFloat(document.getElementById('m1-eCirc').value) || 0;
+      const rel = R > 0 ? e / R : 0;
+      const interp = interpolarCircular(rel);
+      Bs = Math.max(0.01, interp.bRatio * R);
+      Ls = Math.max(0.01, interp.lRatio * R);
+      extraHtml = `
+        <div class="result-item"><span>Relación e / R</span><span class="result-val">${rel.toFixed(3)}</span></div>
+        <div class="result-item"><span>Ancho equivalente B*</span><span class="result-val">${Bs.toFixed(3)} m</span></div>
+        <div class="result-item"><span>Largo equivalente L*</span><span class="result-val">${Ls.toFixed(3)} m</span></div>
+      `;
+    }
+
+    const areaEf = Bs * Ls;
+    const Pv = areaEf > 0 ? V / areaEf : 0;
+    estadoResultados.m1 = { forma, V, Bs, Ls, areaEf, Pv };
+
+    document.getElementById('m1-out').innerHTML = `
+      ${extraHtml}
+      <div class="result-item"><span>Área efectiva A* = B* · L*</span><span class="result-val">${areaEf.toFixed(3)} m²</span></div>
+      <div class="result-item"><span>Presión vertical media Pv</span><span class="result-val">${Pv.toFixed(2)} kN/m²</span></div>
+    `;
+  }
+
+  function enviarAModulo2() {
+    calcM1();
+    const d = estadoResultados.m1;
+    document.getElementById('m2-Bs').value = d.Bs.toFixed(3);
+    document.getElementById('m2-Ls').value = d.Ls.toFixed(3);
+    document.getElementById('m2-Pv').value = d.Pv.toFixed(2);
+    calcM2();
+    const btnM2 = document.querySelectorAll('.tab-btn')[1];
+    verTab('m2', btnM2);
+  }
+
+  function factoresBrinchHansen(Bs, Ls, D, phiDeg, c, deltaDeg, nfTipo, gamma, gw, grad) {
+    const phi = phiDeg * Math.PI / 180;
+    const delta = deltaDeg * Math.PI / 180;
+    let Nq, Nc, Ngamma;
+
+    if (Math.abs(phiDeg) < 1e-6) {
+      Nq = 1.0;
+      Nc = 5.14;
+      Ngamma = 0.0;
+    } else {
+      const tanPhi = Math.tan(phi);
+      const sinPhi = Math.sin(phi);
+      Nq = ((1 + sinPhi) / (1 - sinPhi)) * Math.exp(Math.PI * tanPhi);
+      Nc = (Nq - 1) / tanPhi;
+      Ngamma = 1.5 * (Nq - 1) * tanPhi;
+    }
+
+    const ratioBL = Ls > 0 ? Math.min(1, Bs / Ls) : 1;
+    const Sq = 1 + ratioBL * (Nc > 0 ? (Nq / Nc) : 0);
+    const Sc = Math.abs(phiDeg) < 1e-6 ? 1 + 0.2 * ratioBL : Sq;
+    const Sgamma = Math.max(0.6, 1 - 0.4 * ratioBL);
+
+    const atanDB = Math.atan(D / Math.max(0.01, Bs));
+    const sinPhi2 = Math.pow(Math.sin(phi), 2);
+    const dq = 1 + 2 * Math.tan(phi) * (1 - sinPhi2) * atanDB;
+    const dc = Math.abs(phiDeg) < 1e-6 ? 1 + 0.4 * atanDB : (Nq > 1 ? dq - (1 - dq) / ((Nc > 0 ? Nc : 1) * Math.max(1e-6, Math.tan(phi))) : dq);
+    const dgamma = 1.0;
+
+    const tanDelta = Math.tan(delta);
+    const iq = Math.pow(Math.max(0, 1 - 0.7 * tanDelta), 3);
+    const igamma = Math.pow(Math.max(0, 1 - tanDelta), 3);
+    const ic = Math.abs(phiDeg) < 1e-6 ? iq : (Math.abs(Nq - 1) > 1e-6 ? (iq * Nq - 1) / (Nq - 1) : iq);
+
+    let po = gamma * D;
+    let gammaEf = gamma;
+    const gammaSum = Math.max(0.1, gamma - gw);
+
+    if (nfTipo === 'dw_0') {
+      po = gamma * D;
+      gammaEf = gammaSum;
+    } else if (nfTipo === 'superficie') {
+      po = gammaSum * D;
+      gammaEf = gammaSum;
+    } else if (nfTipo === 'filtracion') {
+      const factorF = Math.max(0.05, 1 - grad);
+      po = gammaSum * factorF * D;
+      gammaEf = gammaSum * factorF;
+    }
+
+    const qh = po * Nq * Sq * dq * iq + c * Nc * Sc * dc * ic + 0.5 * gammaEf * Bs * Ngamma * Sgamma * dgamma;
+    return { qh, Nq, Nc, Ngamma, Sq, Sc, Sgamma, iq, ic, igamma, po, gammaEf };
+  }
+
+  function calcM2() {
+    const hip = document.getElementById('m2-hipotesis').value;
+    const Bs = Math.max(0.05, parseFloat(document.getElementById('m2-Bs').value) || 1);
+    const Ls = Math.max(0.05, parseFloat(document.getElementById('m2-Ls').value) || 1);
+    const D = Math.max(0, parseFloat(document.getElementById('m2-D').value) || 0);
+    const phi = hip === 'corto' ? 0 : (parseFloat(document.getElementById('m2-phi').value) || 0);
+    const c = parseFloat(document.getElementById('m2-c').value) || 0;
+    const delta = parseFloat(document.getElementById('m2-delta').value) || 0;
+    const nf = document.getElementById('m2-nf').value;
+    const gamma = parseFloat(document.getElementById('m2-gamma').value) || 18;
+    const gw = parseFloat(document.getElementById('m2-gw').value) || 9.81;
+    const grad = parseFloat(document.getElementById('m2-grad').value) || 0;
+    const Pv = parseFloat(document.getElementById('m2-Pv').value) || 0;
+    const FSreq = Math.max(1, parseFloat(document.getElementById('m2-FS').value) || 3);
+
+    const r = factoresBrinchHansen(Bs, Ls, D, phi, c, delta, nf, gamma, gw, grad);
+    const qAdm = r.qh / FSreq;
+    const fsReal = Pv > 0 ? r.qh / Pv : 999;
+    const cumple = fsReal >= FSreq;
+
+    estadoResultados.m2 = { hip, Bs, Ls, D, phi, c, delta, nf, gamma, Pv, FSreq, ...r, qAdm, fsReal, cumple };
+
+    document.getElementById('m2-out').innerHTML = `
+      <div class="result-item"><span>Sobrecarga efectiva po'</span><span class="result-val">${r.po.toFixed(2)} kN/m²</span></div>
+      <div class="result-item"><span>Peso específico efectivo γ'</span><span class="result-val">${r.gammaEf.toFixed(2)} kN/m³</span></div>
+      <div class="result-item"><span>Nq / Nc / Nγ</span><span class="result-val">${r.Nq.toFixed(2)} / ${r.Nc.toFixed(2)} / ${r.Ngamma.toFixed(2)}</span></div>
+      <div class="result-item"><span>Forma (Sq / Sc / Sγ)</span><span class="result-val">${r.Sq.toFixed(2)} / ${r.Sc.toFixed(2)} / ${r.Sgamma.toFixed(2)}</span></div>
+      <div class="result-item"><span>Inclinación (iq / ic / iγ)</span><span class="result-val">${r.iq.toFixed(2)} / ${r.ic.toFixed(2)} / ${r.igamma.toFixed(2)}</span></div>
+      <div class="result-item"><span>Tensión de hundimiento q_h</span><span class="result-val">${r.qh.toFixed(2)} kN/m²</span></div>
+      <div class="result-item"><span>Tensión admisible q_adm (FS=${FSreq})</span><span class="result-val">${qAdm.toFixed(2)} kN/m²</span></div>
+      <div class="result-item"><span>Coeficiente de seguridad real</span><span class="result-val">${fsReal.toFixed(2)}</span></div>
+      <div class="badge ${cumple ? 'badge-ok' : 'badge-bad'}">
+        ${cumple ? 'CUMPLE frente al hundimiento' : 'NO CUMPLE (aumentar dimensiones o reducir carga)'}
+      </div>
+    `;
+  }
+
+  function factorCorreccionSpt(sigv) {
+    const pts = [[0, 2.0], [25, 1.5], [50, 1.2], [100, 1.0], [200, 0.8], [400, 0.5]];
+    if (sigv <= 0) return 2.0;
+    if (sigv >= 400) return 0.5;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i];
+      const [x1, y1] = pts[i + 1];
+      if (sigv >= x0 && sigv <= x1) return y0 + ((sigv - x0) / (x1 - x0)) * (y1 - y0);
+    }
+    return 1.0;
+  }
+
+  function calcM3() {
+    const tipo = document.getElementById('m3-tipo').value;
+    if (tipo === 'spt') {
+      const N = parseFloat(document.getElementById('m3-N').value) || 0;
+      const sigv = Math.max(0, parseFloat(document.getElementById('m3-sigv').value) || 0);
+      const Bs = Math.min(5.0, Math.max(0.2, parseFloat(document.getElementById('m3-Bspt').value) || 1));
+      const D = Math.min(Bs, Math.max(0, parseFloat(document.getElementById('m3-Dspt').value) || 0));
+
+      const f = factorCorreccionSpt(sigv);
+      const Ncorr = Math.min(50, N * f);
+      const factorProf = 1 + D / (3 * Bs);
+      const padm = Bs < 1.2
+        ? 6 * Ncorr * factorProf
+        : 4 * Ncorr * factorProf * Math.pow((Bs + 0.3) / Bs, 2);
+
+      estadoResultados.m3 = { tipo: 'SPT', N, sigv, Bs, D, f, Ncorr, padm };
+
+      const avisos = [];
+      if (N * f > 50) avisos.push('N corregido superó 50 y se limitó a 50 según criterio del libro.');
+      if ((parseFloat(document.getElementById('m3-Bspt').value) || 0) > 5) avisos.push('B* se limitó a 5.0 m (ámbito de validez indicado).');
+
+      document.getElementById('m3-out').innerHTML = `
+        <div class="result-item"><span>Factor de corrección f (σ'v=${sigv} kPa)</span><span class="result-val">${f.toFixed(2)}</span></div>
+        <div class="result-item"><span>N corregido (máx. 50)</span><span class="result-val">${Ncorr.toFixed(1)}</span></div>
+        <div class="result-item"><span>Presión admisible P_v,adm</span><span class="result-val">${padm.toFixed(1)} kN/m² (${(padm / 98.0665).toFixed(2)} kg/cm²)</span></div>
+        ${avisos.length ? `<div class="badge badge-warn">${avisos.join(' ')}</div>` : ''}
+      `;
+    } else {
+      const qu = parseFloat(document.getElementById('m3-qu').value) || 0;
+      const rho = parseFloat(document.getElementById('m3-rho').value) || 0.4;
+      const padmKg = rho * qu;
+      const padmKn = padmKg * 98.0665;
+      estadoResultados.m3 = { tipo: 'CompresionSimple', qu, rho, padmKg, padmKn };
+      document.getElementById('m3-out').innerHTML = `
+        <div class="result-item"><span>Carga admisible P_v,adm = ρ · qu</span><span class="result-val">${padmKg.toFixed(2)} kg/cm² (${padmKn.toFixed(1)} kN/m²)</span></div>
+        <div class="result-item"><span>DIN 1054 (roca sana / favorable)</span><span class="result-val">15 kg/cm² (estratificada) · 30 kg/cm² (masiva)</span></div>
+        <div class="result-item"><span>Cód. Británico n.º 4 (roca sana masiva)</span><span class="result-val">109 kg/cm² (+20% cada 0.30 m tras 0.60 m)</span></div>
+      `;
+    }
+  }
+
+  function calcM4() {
+    const Bmin = parseFloat(document.getElementById('m4-Bmin').value) || 0.8;
+    const Bmax = parseFloat(document.getElementById('m4-Bmax').value) || 2.0;
+    const paso = Math.max(0.05, parseFloat(document.getElementById('m4-paso').value) || 0.2);
+    const LB = Math.max(0.5, parseFloat(document.getElementById('m4-LB').value) || 1.0);
+    const D = Math.max(0, parseFloat(document.getElementById('m4-D').value) || 0);
+    const V = parseFloat(document.getElementById('m4-V').value) || 0;
+    const c = parseFloat(document.getElementById('m4-c').value) || 0;
+    const phi = parseFloat(document.getElementById('m4-phi').value) || 0;
+    const gamma = parseFloat(document.getElementById('m4-gamma').value) || 18;
+    const FSreq = Math.max(1, parseFloat(document.getElementById('m4-FS').value) || 3.0);
+
+    let htmlRows = '';
+    let bOptimo = null;
+    estadoResultados.m4 = [];
+
+    for (let B = Bmin; B <= Bmax + 1e-9; B += paso) {
+      const L = B * LB;
+      const Pv = (B * L) > 0 ? V / (B * L) : 0;
+      const r = factoresBrinchHansen(B, L, D, phi, c, 0, 'dw_gt_B', gamma, 9.81, 0);
+      const qAdm = r.qh / FSreq;
+      const fsReal = Pv > 0 ? r.qh / Pv : 999;
+      const ok = fsReal >= FSreq;
+      if (ok && bOptimo === null) bOptimo = B;
+
+      estadoResultados.m4.push({ B, L, Pv, qh: r.qh, qAdm, fsReal, estado: ok ? 'Cumple' : 'No cumple' });
+
+      htmlRows += `
+        <tr>
+          <td>${B.toFixed(2)}</td>
+          <td>${Pv.toFixed(1)}</td>
+          <td>${r.qh.toFixed(1)}</td>
+          <td>${qAdm.toFixed(1)}</td>
+          <td>${fsReal.toFixed(2)}</td>
+          <td class="${ok ? 'cumple' : 'no-cumple'}">${ok ? 'Cumple' : 'No cumple'}</td>
+        </tr>
+      `;
+    }
+
+    document.getElementById('m4-tbody').innerHTML = htmlRows;
+    document.getElementById('m4-resumen').innerHTML = bOptimo !== null
+      ? `<div class="badge badge-ok">Ancho mínimo recomendado en el rango: B = ${bOptimo.toFixed(2)} m (FS ≥ ${FSreq.toFixed(1)})</div>`
+      : `<div class="badge badge-bad">Ningún ancho en el rango [${Bmin.toFixed(2)} – ${Bmax.toFixed(2)} m] alcanza FS ≥ ${FSreq.toFixed(1)}</div>`;
+  }
+
+  function descargarCSV(nombreArchivo, filas) {
+    const csv = '\uFEFF' + filas.map(f => f.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombreArchivo;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function filasEncabezadoMeta() {
+    return [
+      ['MEMORIA DE CÁLCULO — CIMENTACIONES SUPERFICIALES (HERRERA RODRÍGUEZ)'],
+      ['Proyecto', document.getElementById('meta-proyecto').value],
+      ['Elemento', document.getElementById('meta-elemento').value],
+      ['Responsable', document.getElementById('meta-autor').value],
+      ['Fecha', document.getElementById('meta-fecha').value],
+      []
+    ];
+  }
+
+  function exportarCSVModulo(mod) {
+    calcM1(); calcM2(); calcM3(); calcM4();
+    const filas = filasEncabezadoMeta();
+    const elem = (document.getElementById('meta-elemento').value || 'zapata').replace(/\s+/g, '_');
+
+    if (mod === 'm1') {
+      const d = estadoResultados.m1;
+      filas.push(['MÓDULO 1: GEOMETRÍA EQUIVALENTE Y PRESIÓN DE TRABAJO']);
+      filas.push(['Parámetro', 'Valor', 'Unidad']);
+      filas.push(['Forma', d.forma, '-']);
+      filas.push(['Carga vertical V', d.V.toFixed(2), 'kN']);
+      filas.push(['Ancho equivalente B*', d.Bs.toFixed(3), 'm']);
+      filas.push(['Largo equivalente L*', d.Ls.toFixed(3), 'm']);
+      filas.push(['Área efectiva A*', d.areaEf.toFixed(3), 'm²']);
+      filas.push(['Presión vertical media Pv', d.Pv.toFixed(2), 'kN/m²']);
+      descargarCSV(`M1_Geometria_${elem}.csv`, filas);
+    } else if (mod === 'm2') {
+      const d = estadoResultados.m2;
+      filas.push(['MÓDULO 2: CAPACIDAD DE CARGA ANALÍTICA (BRINCH-HANSEN)']);
+      filas.push(['Parámetro', 'Valor', 'Unidad']);
+      filas.push(['Hipótesis', d.hip, '-']);
+      filas.push(['Ancho equivalente B*', d.Bs.toFixed(3), 'm']);
+      filas.push(['Largo equivalente L*', d.Ls.toFixed(3), 'm']);
+      filas.push(['Profundidad D', d.D.toFixed(2), 'm']);
+      filas.push(['Ángulo φ', d.phi.toFixed(1), 'grados']);
+      filas.push(['Cohesión c o Su', d.c.toFixed(2), 'kN/m²']);
+      filas.push(['Inclinación δ', d.delta.toFixed(1), 'grados']);
+      filas.push(['Condición Nivel Freático', d.nf, '-']);
+      filas.push(["Sobrecarga efectiva po'", d.po.toFixed(2), 'kN/m²']);
+      filas.push(["Peso específico efectivo γ'", d.gammaEf.toFixed(2), 'kN/m³']);
+      filas.push(['Nq', d.Nq.toFixed(3), '-']);
+      filas.push(['Nc', d.Nc.toFixed(3), '-']);
+      filas.push(['Nγ', d.Ngamma.toFixed(3), '-']);
+      filas.push(['Sq / Sc / Sγ', `${d.Sq.toFixed(3)} / ${d.Sc.toFixed(3)} / ${d.Sgamma.toFixed(3)}`, '-']);
+      filas.push(['iq / ic / iγ', `${d.iq.toFixed(3)} / ${d.ic.toFixed(3)} / ${d.igamma.toFixed(3)}`, '-']);
+      filas.push(['Tensión de hundimiento q_h', d.qh.toFixed(2), 'kN/m²']);
+      filas.push(['Tensión admisible q_adm', d.qAdm.toFixed(2), 'kN/m²']);
+      filas.push(['Presión actuante Pv', d.Pv.toFixed(2), 'kN/m²']);
+      filas.push(['FS requerido', d.FSreq.toFixed(2), '-']);
+      filas.push(['FS real', d.fsReal.toFixed(2), '-']);
+      filas.push(['Verificación', d.cumple ? 'CUMPLE' : 'NO CUMPLE', '-']);
+      descargarCSV(`M2_BrinchHansen_${elem}.csv`, filas);
+    } else if (mod === 'm3') {
+      const d = estadoResultados.m3;
+      filas.push(['MÓDULO 3: CORRELACIONES RÁPIDAS EN CAMPO']);
+      filas.push(['Parámetro', 'Valor', 'Unidad']);
+      if (d.tipo === 'SPT') {
+        filas.push(['Método', 'Arenas - SPT Meyerhof', '-']);
+        filas.push(['N campo', d.N, 'golpes']);
+        filas.push(["Presión efectiva σ'v", d.sigv.toFixed(1), 'kPa']);
+        filas.push(['Factor corrección f', d.f.toFixed(2), '-']);
+        filas.push(['N corregido', d.Ncorr.toFixed(1), 'golpes']);
+        filas.push(['Presión admisible Pv,adm', d.padm.toFixed(2), 'kN/m²']);
+      } else {
+        filas.push(['Método', 'Compresión simple qu', '-']);
+        filas.push(['Resistencia qu', d.qu.toFixed(2), 'kg/cm²']);
+        filas.push(['Factor ρ', d.rho.toFixed(2), '-']);
+        filas.push(['Presión admisible Pv,adm', d.padmKg.toFixed(2), 'kg/cm²']);
+        filas.push(['Presión admisible Pv,adm', d.padmKn.toFixed(2), 'kN/m²']);
+      }
+      descargarCSV(`M3_Correlaciones_${elem}.csv`, filas);
+    } else if (mod === 'm4') {
+      filas.push(['MÓDULO 4: BARRIDO DE ANCHOS DE CIMENTACIÓN']);
+      filas.push(['B (m)', 'L (m)', 'Pv (kN/m²)', 'q_h (kN/m²)', 'q_adm (kN/m²)', 'FS real', 'Estado']);
+      estadoResultados.m4.forEach(r => {
+        filas.push([r.B.toFixed(2), r.L.toFixed(2), r.Pv.toFixed(2), r.qh.toFixed(2), r.qAdm.toFixed(2), r.fsReal.toFixed(2), r.estado]);
+      });
+      descargarCSV(`M4_RangoAnchos_${elem}.csv`, filas);
+    }
+  }
+
+  function exportarCSVCompleto() {
+    calcM1(); calcM2(); calcM3(); calcM4();
+    const filas = filasEncabezadoMeta();
+    const m1 = estadoResultados.m1;
+    const m2 = estadoResultados.m2;
+    const elem = (document.getElementById('meta-elemento').value || 'zapata').replace(/\s+/g, '_');
+
+    filas.push(['1. GEOMETRÍA EQUIVALENTE']);
+    filas.push(['B* (m)', m1.Bs.toFixed(3), 'L* (m)', m1.Ls.toFixed(3), 'Pv (kN/m²)', m1.Pv.toFixed(2)]);
+    filas.push([]);
+    filas.push(['2. BRINCH-HANSEN']);
+    filas.push(['q_h (kN/m²)', m2.qh.toFixed(2), 'q_adm (kN/m²)', m2.qAdm.toFixed(2), 'FS real', m2.fsReal.toFixed(2), 'Estado', m2.cumple ? 'CUMPLE' : 'NO CUMPLE']);
+    filas.push([]);
+    filas.push(['3. TABLA COMPARATIVA DE ANCHOS (MÓDULO 4)']);
+    filas.push(['B (m)', 'L (m)', 'Pv (kN/m²)', 'q_h (kN/m²)', 'q_adm (kN/m²)', 'FS real', 'Estado']);
+    estadoResultados.m4.forEach(r => {
+      filas.push([r.B.toFixed(2), r.L.toFixed(2), r.Pv.toFixed(2), r.qh.toFixed(2), r.qAdm.toFixed(2), r.fsReal.toFixed(2), r.estado]);
+    });
+    descargarCSV(`Memoria_Cimentaciones_${elem}.csv`, filas);
+  }
+
+  function imprimirMemoria() {
+    calcM1(); calcM2(); calcM3(); calcM4();
+    window.print();
+  }
+
+  calcM1();
+  calcM2();
+  calcM3();
+  calcM4();
+</script>
+</body>
+</html>
