@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo usar la Calculadora de Cimentaciones Superficiales | Detrás de la Ciencia</title>
+  <meta name="description" content="Guía clara y sin tecnicismos difíciles: qué es una cimentación superficial, cada símbolo explicado con ejemplos, fórmulas usadas y paso a paso de la calculadora." />
+
+  <style>
+    :root {
+      --bg: #f3f5f7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #0f4c5c;
+      --accent-soft: #eef5f7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.78;
+    }
+
+    .top-strip {
+      background: var(--ink);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 24px;
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-box {
+      border: 2px solid var(--ink);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 7px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .wrapper {
+      max-width: 860px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 40px 36px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid #cfe2e7;
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px 0;
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .lead-summary {
+      margin: 0 0 22px 0;
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    p {
+      margin: 0 0 18px 0;
+      font-size: 1.03rem;
+    }
+
+    h2 {
+      margin: 36px 0 12px 0;
+      font-size: 1.36rem;
+      letter-spacing: -0.01em;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 24px 0 8px 0;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+
+    ul, ol {
+      margin: 0 0 20px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 9px;
+      font-size: 1.01rem;
+    }
+
+    figure {
+      margin: 26px 0;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .img-frame {
+      background: #eef2f6;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    figure img {
+      max-width: 100%;
+      max-height: 460px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    figcaption {
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    .insight-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 24px 0;
+    }
+
+    .insight-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      display: block;
+      color: var(--accent);
+    }
+
+    .formula-card {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin: 22px 0;
+    }
+
+    .formula-name {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .formula-eq {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.08rem;
+      background: rgba(255,255,255,0.08);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 8px 0 12px;
+      overflow-x: auto;
+    }
+
+    .formula-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #e2e8f0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 24px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+    }
+
+    .sym {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .cta-box {
+      margin-top: 34px;
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cta-box h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    .cta-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      max-width: 520px;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .btn-light:hover {
+      background: #e2e8f0;
+    }
+
+    .article-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .article-footer a {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .article-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .article-card { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    <span>DETRÁS DE LA CIENCIA · GUÍA PRÁCTICA DE INGENIERÍA</span>
+    <span>CIMENTACIONES SUPERFICIALES · EXPLICACIÓN PASO A PASO</span>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-box">DC</span>
+        <div>
+          <span class="brand-title">DETRÁS DE LA CIENCIA</span>
+          <span class="brand-sub">Exploración de libros, ideas, historia y procesos técnicos</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="../../index.html">Inicio</a>
+        <a href="../../CIMENTACIONES/index.html">Abrir Calculadora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <article class="article-card">
+
+      <span class="badge">Ingeniería · Guía para Principiantes</span>
+      <h1>Cómo entender y usar la Calculadora de Cimentaciones Superficiales</h1>
+      <p class="lead-summary">
+        Una explicación desde cero —sin hacerte bolas con términos raros— sobre qué es una zapata, qué significa cada letra, qué fórmulas calculan cuánto aguanta el suelo y cómo usar la herramienta paso a paso.
+      </p>
+
+      <div class="meta-bar">
+        <span>Por <strong>Raúl León</strong></span>
+        <span>Nota Técnica · Archivo Detrás de la Ciencia</span>
+        <span>Lectura: 9 min</span>
+      </div>
+
+      <figure>
+        <div class="img-frame">
+          <img src="../../imagenes/imagenes cimentaciones/zapata-aislada.jpg" alt="Esquema de zapata aislada y cimentación superficial" />
+        </div>
+        <figcaption>La cimentación superficial (como una zapata) es la "suela ancha" que reparte el peso de una construcción sobre el suelo para que no se hunda ni se agriete.</figcaption>
+      </figure>
+
+      <p>
+        <strong>Imagina que caminas sobre nieve fresca o tierra blanda con tacones delgados:</strong> te hundes. Ahora imagina que te pones raquetas o tablas anchas: tu peso es el mismo, pero como se reparte en una superficie más grande, el suelo te sostiene.
+      </p>
+
+      <p>
+        En construcción pasa exactamente lo mismo. Una columna o un muro concentran mucho peso en un punto. La <strong>cimentación superficial</strong> (por ejemplo, una zapata) es esa base ancha de concreto enterrada a poca profundidad que reparte el peso sobre el terreno para que la obra se mantenga estable y segura.
+      </p>
+
+      <div class="insight-box">
+        <span class="insight-title">Regla de oro para entenderlo rápido</span>
+        El peso que baja de la construcción es la <strong>demanda</strong>; lo que el suelo puede aguantar sin romperse o hundirse en exceso es la <strong>capacidad</strong>. Una buena cimentación hace que el suelo soporte con holgura lo que se le exige.
+      </div>
+
+      <h2>1. Diccionario de símbolos (explicados en español cotidiano)</h2>
+      <p>
+        Cuando ves fórmulas de geotecnia, aparecen letras griegas y mayúsculas que asustan al principio, pero cada una representa algo muy concreto. Aquí tienes su traducción sencilla:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Símbolo</th>
+              <th>Nombre técnico</th>
+              <th>Qué significa en palabras sencillas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="sym">B</span></td>
+              <td>Ancho efectivo de cimentación</td>
+              <td>Qué tan ancha es la base que apoya en el suelo (en metros, <span class="sym">m</span>). Si hay excentricidad (carga cargada a un lado), se usa un ancho efectivo equivalente.</td>
+            </tr>
+            <tr>
+              <td><span class="sym">L</span></td>
+              <td>Largo efectivo de cimentación</td>
+              <td>Qué tan larga es la base en la otra dirección (en metros, <span class="sym">m</span>).</td>
+            </tr>
+            <tr>
+              <td><span class="sym">Df</span></td>
+              <td>Profundidad de desplante</td>
+              <td>A qué profundidad debajo del nivel del terreno natural se apoya la base de la zapata (en metros, <span class="sym">m</span>).</td>
+            </tr>
+            <tr>
+              <td><span class="sym">c</span> o <span class="sym">c'</span></td>
+              <td>Cohesión del suelo</td>
+              <td>Qué tanto "se pegan" entre sí las partículas del suelo (muy notorio en arcillas). Es como el agarre interno de la masa.</td>
+            </tr>
+            <tr>
+              <td><span class="sym">φ</span></td>
+              <td>Ángulo de fricción interna</td>
+              <td>Qué tanto se traban y rozan los granos entre sí (muy importante en arenas y gravas), como cuando intentas deslizar un montón de piedras o arena seca.</td>
+            </tr>
+            <tr>
+              <td><span class="sym">γ</span></td>
+              <td>Peso volumétrico del suelo</td>
+              <td>Cuánto pesa un metro cúbico de ese suelo (por ejemplo, en <span class="sym">kN/m³</span> o <span class="sym">t/m³</span>).</td>
+            </tr>
+            <tr>
+              <td><span class="sym">q</span></td>
+              <td>Sobrecarga al nivel de desplante</td>
+              <td>El peso del suelo que está encima del nivel donde se apoya la zapata (<span class="sym">q = γ · Df</span>). Ese peso de los lados ayuda a que el suelo no se bote hacia arriba.</td>
+            </tr>
+            <tr>
+              <td><span class="sym">Nq</span>, <span class="sym">Nc</span>, <span class="sym">Nγ</span></td>
+              <td>Factores de capacidad de carga</td>
+              <td>Números que dependen del ángulo de fricción <span class="sym">φ</span> y multiplican el aporte de la sobrecarga, la cohesión y el ancho de la zapata.</td>
+            </tr>
+            <tr>
+              <td><span class="sym">s</span>, <span class="sym">d</span>, <span class="sym">i</span></td>
+              <td>Factores de forma, profundidad e inclinación</td>
+              <td>Ajustes de métodos modernos (como <strong>Brinch-Hansen</strong>) para corregir si la zapata es cuadrada o rectangular, qué tan profunda va o si la carga viene inclinada.</td>
+            </tr>
+            <tr>
+              <td><span class="sym">qu</span></td>
+              <td>Capacidad de carga última</td>
+              <td>El esfuerzo máximo que el suelo resiste antes de fallar (colapsar o hundirse bruscamente).</td>
+            </tr>
+            <tr>
+              <td><span class="sym">FS</span></td>
+              <td>Factor de seguridad</td>
+              <td>El "colchón" de seguridad (por ejemplo, <span class="sym">FS = 3</span> significa usar solo una tercera parte de la resistencia última para trabajar tranquilos).</td>
+            </tr>
+            <tr>
+              <td><span class="sym">qadm</span></td>
+              <td>Capacidad de carga admisible</td>
+              <td>La presión máxima segura que conviene permitir sobre el suelo ya dividido entre el factor de seguridad.</td>
+            </tr>
+            <tr>
+              <td><span class="sym">N</span> o <span class="sym">N60</span></td>
+              <td>Golpes de prueba SPT</td>
+              <td>Número de golpes necesarios para hincar un tubo muestreador en el suelo durante una exploración geotécnica; sirve para estimar compacidad/resistencia cuando no hay ensayo directo.</td>
+            </tr>
+            <tr>
+              <td><span class="sym">NAF</span></td>
+              <td>Nivel de aguas freáticas</td>
+              <td>A qué profundidad aparece el agua subterránea. El agua reduce el esfuerzo efectivo del suelo y cambia su comportamiento.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Las fórmulas que usa la calculadora y para qué sirve cada una</h2>
+      <p>
+        La calculadora toma tus datos y encadena varias ecuaciones clásicas de mecánica de suelos. No necesitas memorizarlas: entender <strong>qué hace cada una</strong> te ayuda a saber si el resultado tiene sentido.
+      </p>
+
+      <div class="formula-card">
+        <span class="formula-name">A. Esfuerzo de sobrecarga al nivel de desplante</span>
+        <div class="formula-eq">q = γ_efectivo · Df</div>
+        <p>
+          <strong>¿Para qué sirve?</strong> Calcula cuánto pesa el terreno que rodea y cubre el nivel donde apoya la base. Un suelo confinado por encima resiste más que un suelo totalmente libre en la superficie.
+        </p>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-name">B. Capacidad de carga última (enfoque tipo Brinch-Hansen)</span>
+        <div class="formula-eq">qu = c · Nc · sc · dc · ic + q · Nq · sq · dq · iq + 0.5 · γ' · B' · Nγ · sγ · dγ · iγ</div>
+        <p>
+          <strong>¿Para qué sirve?</strong> Suma los tres aportes principales de resistencia del suelo: (1) lo que aporta la cohesión/agarre (<span class="sym">c</span>), (2) lo que aporta el confinamiento del terreno encima (<span class="sym">q</span>), y (3) lo que aporta el peso propio y el ancho efectivo de la base (<span class="sym">B'</span>).
+        </p>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-name">C. Geometría efectiva por excentricidad</span>
+        <div class="formula-eq">B' = B - 2·eB    y    L' = L - 2·eL</div>
+        <p>
+          <strong>¿Para qué sirve?</strong> Si la carga no cae exactamente al centro (tiene excentricidad <span class="sym">e</span>), la presión se carga más de un lado. Restar <span class="sym">2·e</span> define un "ancho y largo efectivos" centrados para no sobreestimar el área que trabaja parejo.
+        </p>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-name">D. Capacidad de carga admisible</span>
+        <div class="formula-eq">qadm = qu / FS   (o incluyendo descuento por peso propio de cimentación)</div>
+        <p>
+          <strong>¿Para qué sirve?</strong> Convierte la resistencia límite del suelo (<span class="sym">qu</span>) en un valor seguro de trabajo (<span class="sym">qadm</span>) aplicando el factor de seguridad (<span class="sym">FS</span>), de modo que no estemos al borde de la falla.
+        </p>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-name">E. Correlaciones SPT y ajuste por nivel freático</span>
+        <div class="formula-eq">γ_sumergido = γ_sat - γ_agua    |    φ' ≈ f(N60)</div>
+        <p>
+          <strong>¿Para qué sirve?</strong> Cuando hay agua cerca de la cimentación, se ajusta el peso del suelo por flotación/presión de poro; y si cuentas con número de golpes <span class="sym">N60</span> de un sondeo SPT, las correlaciones permiten estimar parámetros iniciales para análisis preliminar.
+        </p>
+      </div>
+
+      <h2>3. Paso a paso: cómo usar la calculadora si empiezas desde cero</h2>
+      <ol>
+        <li><strong>Reúne los datos básicos de tu caso:</strong> ten a la mano las medidas de la zapata (ancho, largo, profundidad de desplante), las características del suelo (cohesión, ángulo de fricción o golpes SPT, peso volumétrico) y si hay nivel freático o excentricidad.</li>
+        <li><strong>Define la geometría y la carga:</strong> ingresa el ancho y el largo de la cimentación, a qué profundidad va (<span class="sym">Df</span>) y revisa si la carga está centrada o cargada hacia un lado.</li>
+        <li><strong>Ingresa los datos del suelo y el agua:</strong> captura los parámetros del estrato bajo la zapata y, si existe agua subterránea (<span class="sym">NAF</span>), indica su profundidad para que se considere su efecto.</li>
+        <li><strong>Elige el factor de seguridad (<span class="sym">FS</span>):</strong> selecciona un factor acorde al tipo de estructura y al nivel de certeza de tus datos (en revisiones preliminares suele usarse comúnmente alrededor de <span class="sym">3</span>, sujeto siempre a criterio del ingeniero responsable y normativa local).</li>
+        <li><strong>Revisa el barrido de anchos y exporta/imprime:</strong> observa cómo cambia la capacidad al variar el ancho <span class="sym">B</span>, descarga el reporte en CSV o imprímelo para respaldar tu revisión.</li>
+      </ol>
+
+      <div class="insight-box">
+        <span class="insight-title">Advertencia práctica importante</span>
+        Esta herramienta es de apoyo y análisis preliminar: los valores reales de un proyecto siempre deben validarse con un estudio de mecánica de suelos del sitio, revisión de asentamientos (no solo resistencia) y el criterio de un ingeniero civil o especialista.
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <h3>¿Listo para probar los números?</h3>
+          <p>Abre la Calculadora de Cimentaciones Superficiales y contrasta los símbolos y fórmulas que acabas de ver.</p>
+        </div>
+        <a class="btn-light" href="../../CIMENTACIONES/index.html">Abrir Calculadora →</a>
+      </div>
+
+      <footer class="article-footer">
+        <span>Detrás de la Ciencia · Guía de Cimentaciones</span>
+        <a href="../../index.html">← Volver a la página principal</a>
+      </footer>
+
+    </article>
+  </main>
+
+</body>
+</html>
