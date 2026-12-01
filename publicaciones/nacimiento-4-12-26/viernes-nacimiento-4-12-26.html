@@ -27,7 +27,6 @@
       line-height: 1.75;
     }
 
-    /* BARRA SUPERIOR */
     .top-strip {
       background: var(--ink);
       color: #f8fafc;
@@ -102,7 +101,6 @@
       text-decoration: underline;
     }
 
-    /* CONTENEDOR PRINCIPAL */
     .wrapper {
       max-width: 820px;
       margin: 32px auto;
@@ -186,7 +184,7 @@
       font-size: 1.02rem;
     }
 
-    /* ESPACIOS PARA FOTOS */
+    /* FOTOS ADAPTADAS SIN RECORTARSE */
     figure {
       margin: 28px 0;
       background: var(--surface-soft);
@@ -195,9 +193,21 @@
       overflow: hidden;
     }
 
+    .img-frame {
+      background: #eef2f6;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
     figure img {
-      width: 100%;
+      max-width: 100%;
+      max-height: 520px;
+      width: auto;
       height: auto;
+      object-fit: contain;
+      border-radius: 6px;
       display: block;
     }
 
@@ -266,52 +276,15 @@
       font-weight: 700;
     }
 
-    .cta-box {
-      margin-top: 36px;
-      background: var(--ink);
-      color: #ffffff;
-      border-radius: 8px;
-      padding: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .cta-box h3 {
-      margin: 0 0 6px 0;
-      font-size: 1.15rem;
-      color: #ffffff;
-    }
-
-    .cta-box p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      max-width: 500px;
-    }
-
-    .btn-light {
-      background: #ffffff;
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 10px 18px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
     .article-footer {
-      margin-top: 28px;
+      margin-top: 32px;
       padding-top: 18px;
       border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
@@ -319,6 +292,10 @@
       color: var(--ink);
       font-weight: 700;
       text-decoration: none;
+    }
+
+    .article-footer a:hover {
+      text-decoration: underline;
     }
 
     @media (max-width: 640px) {
@@ -329,13 +306,13 @@
 <body>
 
   <div class="top-strip">
-    <span>DETRÁS DE LA CIENCIA · DOCUMENTALES, LECTURAS Y BITÁCORA</span>
-    <span>LIBROS · PSICOLOGÍA · FILOSOFÍA · HISTORIA · INGENIERÍA Y SISTEMAS</span>
+    <span>DETRÁS DE LA CIENCIA · PUBLICACIÓN DE VIERNES</span>
+    <span>HISTORIA · PSICOLOGÍA · MONTAJE Y DISEÑO</span>
   </div>
 
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="../../index.html">
         <span class="brand-box">DC</span>
         <div>
           <span class="brand-title">DETRÁS DE LA CIENCIA</span>
@@ -343,8 +320,8 @@
         </div>
       </a>
       <nav class="nav-links">
-        <a href="index.html">Inicio</a>
-        <a href="calculadora_cimentaciones_lagos_moreno.html">Calculadora Geotécnica</a>
+        <a href="../../index.html">Inicio</a>
+        <a href="../../index.html#publicaciones">Todas las publicaciones</a>
       </nav>
     </div>
   </header>
@@ -362,12 +339,14 @@
         <span>Por <strong>Raúl León</strong></span>
         <span>Viernes, 4 de diciembre de 2026</span>
         <span>Lectura: 5 min</span>
-        <span>Edición #01</span>
+        <span>Viernes #01</span>
       </div>
 
-      <!-- FOTO 1: Vista general o inicio del montaje -->
+      <!-- FOTO 1 -->
       <figure>
-        <img src="imagenes/nacimiento-01.jpg" alt="Vista general o inicio del montaje del nacimiento en casa" />
+        <div class="img-frame">
+          <img src="imagenes/nacimiento-01.jpg" alt="Vista general o inicio del montaje del nacimiento en casa" />
+        </div>
         <figcaption>Figura 1 (Foto 1). Vista general o primer avance del montaje: el espacio donde empieza a tomar forma el paisaje.</figcaption>
       </figure>
 
@@ -404,9 +383,11 @@
         Cuando creamos una escena en miniatura, nuestro ojo funciona como el de un director de escena: al ver un camino, un río o una colina, detectamos "huecos" narrativos que nos invitan a seguir completando el mundo.
       </div>
 
-      <!-- FOTO 2: Detalle de figuras, relieve, agua o iluminación -->
+      <!-- FOTO 2 -->
       <figure>
-        <img src="imagenes/nacimiento-02.jpg" alt="Detalle de figuras, relieve o iluminación del nacimiento" />
+        <div class="img-frame">
+          <img src="imagenes/nacimiento-02.jpg" alt="Detalle de figuras, relieve o iluminación del nacimiento" />
+        </div>
         <figcaption>Figura 2 (Foto 2). Detalles del montaje: figuras, desniveles, caminos o efectos de luz que dan profundidad a la escena.</figcaption>
       </figure>
 
@@ -475,9 +456,11 @@
         <li><strong>Profundidad del entorno:</strong> jugar con alturas (atrás más alto, adelante más bajo) hace que incluso un montaje pequeño parezca grande.</li>
       </ol>
 
-      <!-- FOTO 3: Resultado final o rincón favorito del montaje -->
+      <!-- FOTO 3 -->
       <figure>
-        <img src="imagenes/nacimiento-03.jpg" alt="Resultado final o detalle especial del nacimiento terminado" />
+        <div class="img-frame">
+          <img src="imagenes/nacimiento-03.jpg" alt="Resultado final o detalle especial del nacimiento terminado" />
+        </div>
         <figcaption>Figura 3 (Foto 3). El conjunto terminado o tu detalle favorito de este año.</figcaption>
       </figure>
 
@@ -486,17 +469,9 @@
         Ya sea un nacimiento modesto sobre una repisa o un paisaje que ocupa media habitación y crece cada diciembre, lo interesante es notar qué dice de quien lo arma: la necesidad de crear orden, conservar memoria y dar forma con las propias manos a un pedacito de historia.
       </p>
 
-      <div class="cta-box">
-        <div>
-          <h3>¿Te interesa el lado técnico y de construcción?</h3>
-          <p>Explora nuestra calculadora preliminar de cimentaciones superficiales o vuelve a la portada para ver más lecturas.</p>
-        </div>
-        <a class="btn-light" href="calculadora_cimentaciones_lagos_moreno.html">Abrir Calculadora →</a>
-      </div>
-
       <footer class="article-footer">
         <span>Detrás de la Ciencia · Viernes #01</span>
-        <a href="index.html">← Volver a la portada</a>
+        <a href="../../index.html">← Volver a la página principal</a>
       </footer>
 
     </article>
