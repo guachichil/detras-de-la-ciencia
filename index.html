@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Detrás de la Ciencia — Documentales, Libros, Ideas y Técnica</title>
+  <meta name="description" content="Revista y archivo abierto: documentales, reseñas de libros, psicología, filosofía, historia, ingeniería y herramientas prácticas.">
   <style>
     :root {
       --bg: #f5f6f7;
@@ -306,7 +307,7 @@
     }
 
     .story-thumb {
-      height: 170px;
+      height: 175px;
       background: #e2e8f0;
       position: relative;
       display: flex;
@@ -354,6 +355,19 @@
       margin: 0 0 16px;
       color: var(--muted);
       font-size: 0.92rem;
+    }
+
+    .story-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+
+    .story-date {
+      color: var(--muted);
     }
 
     .story-link {
@@ -430,8 +444,8 @@
         </div>
       </a>
       <nav class="nav-links">
-        <a href="#documentales">Documentales y Notas</a>
-        <a href="./cimentaciones/">Calculadora Geotécnica</a>
+        <a href="#publicaciones-viernes">Publicaciones</a>
+        <a href="./CIMENTACIONES/index.html">Calculadora Geotécnica</a>
         <a href="#temas">Temas</a>
       </nav>
     </div>
@@ -452,11 +466,11 @@
           </div>
           <div class="hero-actions">
             <a href="./CIMENTACIONES/index.html" class="btn btn-primary">Abrir Calculadora de Cimentaciones</a>
-            <a href="#documentales" class="btn btn-ghost">Ver Documentales y Notas</a>
+            <a href="#publicaciones-viernes" class="btn btn-ghost">Ver Publicaciones de Viernes</a>
           </div>
         </div>
 
-       <div class="hero-media">
+        <div class="hero-media">
           <div class="photo-slot">
             <img src="./imagenes/imagenes portada/calle-pueblo.jpg" alt="Calle tradicional en un pueblo con edificios y personas">
             <div class="photo-caption">
@@ -469,11 +483,25 @@
       </div>
     </section>
 
+    <!-- SECCIÓN AUTOMÁTICA DE PUBLICACIONES DE VIERNES -->
+    <section id="publicaciones-viernes" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2>Publicaciones de Viernes</h2>
+          <span>Entregas semanales sobre historia, psicología, ciencia y técnica</span>
+        </div>
+
+        <!-- Aquí JavaScript dibuja automáticamente cada artículo de la lista -->
+        <div id="lista-publicaciones" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE HERRAMIENTAS Y DOCUMENTALES FIJOS -->
     <section id="documentales" class="block">
       <div class="container">
         <div class="section-head">
-          <h2>Documentales, Lecturas y Herramientas</h2>
-          <span>Publicaciones con imágenes, contexto y desarrollo</span>
+          <h2>Herramientas y Proyectos Especiales</h2>
+          <span>Calculadoras abiertas y desarrollos interactivos</span>
         </div>
 
         <div class="cards-grid">
@@ -482,38 +510,23 @@
               <img src="./imagenes/imagenes cimentaciones/zapata-aislada.jpg" alt="Zapata aislada y cimentaciones superficiales">
             </div>
             <div class="story-body">
-            <span class="tag">Ingeniería · Herramienta</span>
+              <div>
+                <span class="tag">Ingeniería · Herramienta</span>
                 <h3>Calculadora de Cimentaciones Superficiales</h3>
                 <p>
                   Geometría equivalente, coeficientes de Brinch-Hansen, nivel freático,
                   correlaciones SPT y barrido de anchos con exportación CSV e impresión.
                 </p>
               </div>
-              <a href="./CIMENTACIONES/index.html" class="story-link">Ir a la calculadora →</a>
-            </div>
-          </article>
-
-          <article class="story-card">
-            <div class="story-thumb">
-              <!-- <img src="./imagenes/documental-01.jpg" alt="Documental o lectura"> -->
-              <span>Espacio para foto · Documental / Libro</span>
-            </div>
-            <div class="story-body">
-              <div>
-                <span class="tag">Libros · Psicología y Filosofía</span>
-                <h3>Notas de lectura y pensamiento crítico</h3>
-                <p>
-                  Espacio para documentar ideas clave de libros, conducta humana, filosofía,
-                  historia y cómo se conectan con la vida y el trabajo diario.
-                </p>
+              <div class="story-footer">
+                <span class="story-date">App interactiva</span>
+                <a href="./CIMENTACIONES/index.html" class="story-link">Ir a la calculadora →</a>
               </div>
-              <a href="#temas" class="story-link">Explorar temas →</a>
             </div>
           </article>
 
           <article class="story-card">
             <div class="story-thumb">
-              <!-- <img src="./imagenes/documental-02.jpg" alt="Próximo documental"> -->
               <span>Espacio para foto · Próximo Documental</span>
             </div>
             <div class="story-body">
@@ -525,7 +538,10 @@
                   experimentos, modelos y aprendizajes de diversos temas.
                 </p>
               </div>
-              <a href="#documentales" class="story-link">Próximamente</a>
+              <div class="story-footer">
+                <span class="story-date">Próximamente</span>
+                <a href="#temas" class="story-link">Explorar temas →</a>
+              </div>
             </div>
           </article>
         </div>
@@ -563,9 +579,57 @@
   <footer>
     <div class="footer-inner">
       <div><strong>Detrás de la Ciencia</strong> — Documentales, libros, ideas y práctica técnica.</div>
-      <div>Archivo en evolución · Listo para publicar en GitHub Pages</div>
+      <div>Archivo en evolución · Publicaciones cada viernes</div>
     </div>
   </footer>
+
+  <!-- CEREBRO AUTOMÁTICO PARA TUS PUBLICACIONES DE VIERNES -->
+  <script>
+    const publicaciones = [
+      {
+        archivo: "./publicaciones/nacimiento-4-12-26/viernes-nacimiento-4-12-26.html",
+        imagen: "./publicaciones/nacimiento-4-12-26/imagenes/nacimiento-01.jpg",
+        etiqueta: "Viernes #01 · Historia y Psicología",
+        fecha: "4 dic 2026 · 5 min",
+        titulo: "Lo que hay detrás de poner el nacimiento",
+        resumen: "Origen histórico, por qué cada año se hace más grande, récords, materiales recomendados y piezas clave."
+      }
+      // EL PRÓXIMO VIERNES SOLO COPIA DESDE LA COMA Y PEGA AQUÍ ABAJO:
+      // , {
+      //   archivo: "./publicaciones/carpeta-viernes-02/archivo.html",
+      //   imagen: "./publicaciones/carpeta-viernes-02/imagenes/foto-01.jpg",
+      //   etiqueta: "Viernes #02 · Categoría",
+      //   fecha: "11 dic 2026 · 4 min",
+      //   titulo: "Título del segundo viernes",
+      //   resumen: "Resumen corto de dos líneas."
+      // }
+    ];
+
+    const contenedor = document.getElementById("lista-publicaciones");
+
+    if (contenedor) {
+      publicaciones.forEach((pub) => {
+        contenedor.innerHTML += `
+          <article class="story-card">
+            <div class="story-thumb">
+              <img src="${pub.imagen}" alt="${pub.titulo}">
+            </div>
+            <div class="story-body">
+              <div>
+                <span class="tag">${pub.etiqueta}</span>
+                <h3>${pub.titulo}</h3>
+                <p>${pub.resumen}</p>
+              </div>
+              <div class="story-footer">
+                <span class="story-date">${pub.fecha}</span>
+                <a href="${pub.archivo}" class="story-link">Leer artículo →</a>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+    }
+  </script>
 
 </body>
 </html>
