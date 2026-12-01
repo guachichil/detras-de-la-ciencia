@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Detrás de la Ciencia — Documentales, Libros, Ideas y Técnica</title>
-  <meta name="description" content="Revista y archivo abierto: documentales, reseñas de libros, psicología, filosofía, historia, ingeniería y herramientas prácticas.">
+  <meta name="description" content="Revista y archivo abierto: publicaciones semanales de viernes, notas entre semana, libros, psicología, filosofía, historia e ingeniería.">
   <style>
     :root {
       --bg: #f5f6f7;
@@ -40,7 +40,7 @@
 
     .topbar-inner,
     .container {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
     }
 
@@ -61,7 +61,7 @@
     }
 
     .header-inner {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 16px 20px;
       display: flex;
@@ -112,12 +112,12 @@
     nav.nav-links a:hover { color: var(--accent); }
 
     .hero {
-      padding: 36px 20px 24px;
+      padding: 32px 20px 18px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-columns: 1.15fr 1fr;
       gap: 24px;
       align-items: stretch;
     }
@@ -126,7 +126,7 @@
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 32px;
+      padding: 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -148,15 +148,15 @@
 
     .hero-main h1 {
       margin: 0 0 14px;
-      font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
       line-height: 1.15;
       letter-spacing: -0.03em;
     }
 
     .hero-main p {
-      margin: 0 0 24px;
+      margin: 0 0 22px;
       color: var(--muted);
-      font-size: 1.02rem;
+      font-size: 1rem;
     }
 
     .hero-actions {
@@ -195,6 +195,7 @@
 
     .btn-ghost:hover { border-color: var(--ink); }
 
+    /* REPORTAJE DESTACADO (TOMA AUTOMÁTICAMENTE EL ÚLTIMO VIERNES) */
     .hero-media {
       background: var(--dark);
       color: #fff;
@@ -205,68 +206,143 @@
       border: 1px solid var(--line);
     }
 
-    .photo-slot {
-      position: relative;
-      min-height: 270px;
-      flex: 1;
-      background:
-        linear-gradient(135deg, rgba(15, 76, 92, 0.55), rgba(11, 19, 30, 0.88)),
-        repeating-linear-gradient(
-          0deg,
-          rgba(255,255,255,0.04) 0px,
-          rgba(255,255,255,0.04) 1px,
-          transparent 1px,
-          transparent 28px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          rgba(255,255,255,0.04) 0px,
-          rgba(255,255,255,0.04) 1px,
-          transparent 1px,
-          transparent 28px
-        );
+    .featured-box {
       display: flex;
-      align-items: flex-end;
-      padding: 22px;
+      flex-direction: column;
+      height: 100%;
     }
 
-    .photo-slot img {
-      position: absolute;
-      inset: 0;
+    .featured-img-wrap {
+      background: #131d2b;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .featured-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.5;
+      object-position: center;
+      display: block;
     }
 
     .photo-caption {
-      position: relative;
-      z-index: 2;
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
     }
 
-    .photo-caption span {
-      display: block;
-      font-size: 0.74rem;
+    .photo-caption .featured-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.73rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #93c5fd;
-      margin-bottom: 4px;
       font-weight: 700;
     }
 
     .photo-caption strong {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
+      line-height: 1.25;
       display: block;
-      margin-bottom: 4px;
     }
 
     .photo-caption small {
       color: #cbd5e1;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      display: block;
     }
 
+    .featured-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .featured-link:hover { text-decoration: underline; }
+
+    /* LAYOUT PRINCIPAL CON BARRA IZQUIERDA DE GÉNEROS */
     section.block {
-      padding: 28px 20px;
+      padding: 22px 20px 36px;
+    }
+
+    .feed-layout {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    aside.sidebar-genres {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      position: sticky;
+      top: 84px;
+    }
+
+    .sidebar-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .genre-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .genre-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .genre-btn:hover {
+      background: var(--bg);
+      border-color: var(--line);
+    }
+
+    .genre-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .genre-count {
+      font-size: 0.78rem;
+      opacity: 0.75;
+      font-weight: 700;
     }
 
     .section-head {
@@ -275,7 +351,7 @@
       align-items: baseline;
       border-bottom: 2px solid var(--ink);
       padding-bottom: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -293,7 +369,7 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 20px;
     }
 
@@ -306,24 +382,28 @@
       flex-direction: column;
     }
 
+    article.story-card.es-viernes {
+      border-color: #94a3b8;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    /* ADAPTACIÓN LIMPIA DE FOTOS SIN RECORTAR CARAS NI DETALLES */
     .story-thumb {
-      height: 175px;
-      background: #e2e8f0;
-      position: relative;
+      height: 210px;
+      background: #eef2f6;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
       border-bottom: 1px solid var(--line);
       overflow: hidden;
+      padding: 6px;
     }
 
     .story-thumb img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      border-radius: 6px;
       display: block;
     }
 
@@ -335,14 +415,39 @@
       justify-content: space-between;
     }
 
+    .card-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
     .tag {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
-      margin-bottom: 6px;
-      display: block;
+    }
+
+    .ritmo-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #cfe2e7;
+    }
+
+    .ritmo-pill.semana {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #e2e8f0;
     }
 
     .story-body h3 {
@@ -378,33 +483,18 @@
 
     .story-link:hover { color: var(--accent); }
 
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .pillar {
+    .empty-msg {
       background: var(--paper);
       border: 1px solid var(--line);
-      border-left: 4px solid var(--ink);
-      border-radius: 8px;
-      padding: 16px;
-    }
-
-    .pillar strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 0.98rem;
-    }
-
-    .pillar span {
-      font-size: 0.88rem;
+      border-radius: 12px;
+      padding: 28px;
       color: var(--muted);
+      grid-column: 1 / -1;
+      text-align: center;
     }
 
     footer {
-      margin-top: 28px;
+      margin-top: 24px;
       background: var(--dark);
       color: #cbd5e1;
       padding: 26px 20px;
@@ -412,7 +502,7 @@
     }
 
     .footer-inner {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -420,8 +510,18 @@
       gap: 12px;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
+      .feed-layout { grid-template-columns: 1fr; }
+      aside.sidebar-genres { position: static; }
+      .genre-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .genre-btn {
+        width: auto;
+        gap: 8px;
+      }
     }
   </style>
 </head>
@@ -429,8 +529,8 @@
 
   <div class="topbar">
     <div class="topbar-inner">
-      <span>Detrás de la Ciencia · Documentales, Lecturas y Bitácora</span>
-      <span>Libros · Psicología · Filosofía · Historia · Ingeniería y Sistemas</span>
+      <span>Detrás de la Ciencia · Edición Principal Cada Viernes + Notas Entre Semana</span>
+      <span>Libros · Psicología · Filosofía · Historia · Ingeniería</span>
     </div>
   </div>
 
@@ -444,179 +544,226 @@
         </div>
       </a>
       <nav class="nav-links">
-        <a href="#publicaciones-viernes">Publicaciones</a>
-        <a href="./CIMENTACIONES/index.html">Calculadora Geotécnica</a>
-        <a href="#temas">Temas</a>
+        <a href="#publicaciones">Publicaciones</a>
+        <a href="#reportaje-destacado">Destacado del Viernes</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+    <section id="reportaje-destacado" class="hero">
       <div class="container hero-grid">
         <div class="hero-main">
           <div>
             <span class="kicker">Revista y Archivo Abierto</span>
             <h1>Lo que hay detrás de los libros, las ideas y el mundo real.</h1>
             <p>
-              Un espacio editorial donde reunimos documentales, reseñas y notas de libros de
-              múltiples temas —psicología, filosofía, historia, ciencia y técnica— junto con
-              herramientas prácticas y registros de aprendizaje continuo.
+              Cada <strong>viernes</strong> publicamos nuestra entrega principal con investigación,
+              contexto y desarrollo visual; entre semana sumamos notas rápidas y avances
+              para ir construyendo el archivo paso a paso.
             </p>
           </div>
           <div class="hero-actions">
-            <a href="./CIMENTACIONES/index.html" class="btn btn-primary">Abrir Calculadora de Cimentaciones</a>
-            <a href="#publicaciones-viernes" class="btn btn-ghost">Ver Publicaciones de Viernes</a>
+            <a href="#publicaciones" class="btn btn-primary">Ver Publicaciones Recientes</a>
+            <a href="#barra-generos" class="btn btn-ghost">Filtrar por Género</a>
           </div>
         </div>
 
-        <div class="hero-media">
-          <div class="photo-slot">
-            <img src="./imagenes/imagenes portada/calle-pueblo.jpg" alt="Calle tradicional en un pueblo con edificios y personas">
-            <div class="photo-caption">
-              <span>Reportaje Destacado</span>
-              <strong>De las ideas y los libros a la práctica</strong>
-              <small>Crónicas visuales, análisis de lecturas y desarrollos técnicos documentados paso a paso.</small>
-            </div>
-          </div>
-        </div>
+        <!-- REPORTAJE DESTACADO: SE ACTUALIZA SOLO CON LA ÚLTIMA PUBLICACIÓN DE "VIERNES" -->
+        <div class="hero-media" id="destacado-viernes"></div>
       </div>
     </section>
 
-    <!-- SECCIÓN AUTOMÁTICA DE PUBLICACIONES DE VIERNES -->
-    <section id="publicaciones-viernes" class="block">
-      <div class="container">
-        <div class="section-head">
-          <h2>Publicaciones de Viernes</h2>
-          <span>Entregas semanales sobre historia, psicología, ciencia y técnica</span>
-        </div>
+    <section id="publicaciones" class="block">
+      <div class="container feed-layout">
 
-        <!-- Aquí JavaScript dibuja automáticamente cada artículo de la lista -->
-        <div id="lista-publicaciones" class="cards-grid"></div>
-      </div>
-    </section>
+        <!-- BARRA IZQUIERDA DE GÉNEROS -->
+        <aside id="barra-generos" class="sidebar-genres" aria-label="Filtrar por género">
+          <p class="sidebar-title">Géneros</p>
+          <div class="genre-list" id="lista-generos"></div>
+        </aside>
 
-    <!-- SECCIÓN DE HERRAMIENTAS Y DOCUMENTALES FIJOS -->
-    <section id="documentales" class="block">
-      <div class="container">
-        <div class="section-head">
-          <h2>Herramientas y Proyectos Especiales</h2>
-          <span>Calculadoras abiertas y desarrollos interactivos</span>
-        </div>
-
-        <div class="cards-grid">
-          <article class="story-card">
-            <div class="story-thumb">
-              <img src="./imagenes/imagenes cimentaciones/zapata-aislada.jpg" alt="Zapata aislada y cimentaciones superficiales">
-            </div>
-            <div class="story-body">
-              <div>
-                <span class="tag">Ingeniería · Herramienta</span>
-                <h3>Calculadora de Cimentaciones Superficiales</h3>
-                <p>
-                  Geometría equivalente, coeficientes de Brinch-Hansen, nivel freático,
-                  correlaciones SPT y barrido de anchos con exportación CSV e impresión.
-                </p>
-              </div>
-              <div class="story-footer">
-                <span class="story-date">App interactiva</span>
-                <a href="./CIMENTACIONES/index.html" class="story-link">Ir a la calculadora →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="story-card">
-            <div class="story-thumb">
-              <span>Espacio para foto · Próximo Documental</span>
-            </div>
-            <div class="story-body">
-              <div>
-                <span class="tag">Documental · En Preparación</span>
-                <h3>Nuevas entregas visuales y de campo</h3>
-                <p>
-                  Próximos reportajes ilustrados sobre historia, procesos técnicos,
-                  experimentos, modelos y aprendizajes de diversos temas.
-                </p>
-              </div>
-              <div class="story-footer">
-                <span class="story-date">Próximamente</span>
-                <a href="#temas" class="story-link">Explorar temas →</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="temas" class="block">
-      <div class="container">
-        <div class="section-head">
-          <h2>Temas que se Irán Publicando</h2>
-          <span>Un archivo abierto a múltiples disciplinas y lecturas</span>
-        </div>
-        <div class="pillars">
-          <div class="pillar">
-            <strong>Libros y Lecturas</strong>
-            <span>Resúmenes, conceptos centrales, conexiones entre autores y notas de estudio.</span>
+        <!-- LISTADO ORDENADO (LO MÁS NUEVO ARRIBA) -->
+        <div>
+          <div class="section-head">
+            <h2 id="titulo-seccion">Todas las Publicaciones</h2>
+            <span id="contador-seccion">Ordenadas de la más reciente a la más antigua</span>
           </div>
-          <div class="pillar">
-            <strong>Psicología y Filosofía</strong>
-            <span>Procesos mentales, toma de decisiones, ética, sentido y reflexión humana.</span>
-          </div>
-          <div class="pillar">
-            <strong>Historia y Cultura</strong>
-            <span>Contextos, transformaciones sociales, cómo surgieron ideas y sistemas.</span>
-          </div>
-          <div class="pillar">
-            <strong>Ciencia, Técnica y Apps</strong>
-            <span>Cálculo, estructuras, mantenimiento, modelado y herramientas interactivas.</span>
-          </div>
+
+          <div id="lista-publicaciones" class="cards-grid"></div>
         </div>
+
       </div>
     </section>
   </main>
 
   <footer>
     <div class="footer-inner">
-      <div><strong>Detrás de la Ciencia</strong> — Documentales, libros, ideas y práctica técnica.</div>
-      <div>Archivo en evolución · Publicaciones cada viernes</div>
+      <div><strong>Detrás de la Ciencia</strong> — Entregas principales cada viernes y notas entre semana.</div>
+      <div>Archivo en evolución · GitHub Pages</div>
     </div>
   </footer>
 
-  <!-- CEREBRO AUTOMÁTICO PARA TUS PUBLICACIONES DE VIERNES -->
+  <!-- =========================================================================
+       PANEL FÁCIL PARA SUBIR PUBLICACIONES
+       - Pon los NUEVOS arriba (el primero de la lista será el más reciente).
+       - Tipo "viernes": entrega principal de los viernes; el más reciente
+         aparece automáticamente arriba en "Reportaje Destacado".
+       - Tipo "semana": nota o avance publicado entre semana.
+       - Géneros disponibles: "Historia", "Psicología", "Filosofía", "Libros", "Ingeniería"
+         (puedes poner 1 o varios en el arreglo generos: ["Historia", "Psicología"]).
+       ========================================================================= -->
   <script>
     const publicaciones = [
       {
-        archivo: "./publicaciones/nacimiento-4-12-26/viernes-nacimiento-4-12-26.html",
-        imagen: "./publicaciones/nacimiento-4-12-26/imagenes/nacimiento-01.jpg",
-        etiqueta: "Viernes #01 · Historia y Psicología",
+        tipo: "viernes",
+        viernesNum: 1,
+        generos: ["Historia", "Psicología"],
         fecha: "4 dic 2026 · 5 min",
         titulo: "Lo que hay detrás de poner el nacimiento",
-        resumen: "Origen histórico, por qué cada año se hace más grande, récords, materiales recomendados y piezas clave."
+        resumen: "Origen histórico, psicología de hacerlo crecer cada año, récords, materiales recomendados y piezas clave.",
+        archivo: "./publicaciones/nacimiento-4-12-26/viernes-nacimiento-4-12-26.html",
+        imagen: "./publicaciones/nacimiento-4-12-26/imagenes/nacimiento-01.jpg"
       }
-      // EL PRÓXIMO VIERNES SOLO COPIA DESDE LA COMA Y PEGA AQUÍ ABAJO:
+
+      // EJEMPLO PARA UNA NOTA ENTRE SEMANA (borra las // para activarla):
       // , {
-      //   archivo: "./publicaciones/carpeta-viernes-02/archivo.html",
-      //   imagen: "./publicaciones/carpeta-viernes-02/imagenes/foto-01.jpg",
-      //   etiqueta: "Viernes #02 · Categoría",
-      //   fecha: "11 dic 2026 · 4 min",
-      //   titulo: "Título del segundo viernes",
-      //   resumen: "Resumen corto de dos líneas."
+      //   tipo: "semana",
+      //   generos: ["Ingeniería"],
+      //   fecha: "8 dic 2026 · 3 min",
+      //   titulo: "Guía práctica: cómo usar la calculadora de cimentaciones",
+      //   resumen: "Paso a paso de datos de entrada, nivel freático, correlaciones SPT y lectura de resultados.",
+      //   archivo: "./publicaciones/guia-calculadora/guia-calculadora.html",
+      //   imagen: "./imagenes/imagenes cimentaciones/zapata-aislada.jpg"
+      // }
+
+      // EJEMPLO PARA EL PRÓXIMO VIERNES (ponlo ARRIBA de los anteriores para que quede primero y en Destacado):
+      // , {
+      //   tipo: "viernes",
+      //   viernesNum: 2,
+      //   generos: ["Filosofía", "Libros"],
+      //   fecha: "11 dic 2026 · 6 min",
+      //   titulo: "Título de tu segunda publicación de viernes",
+      //   resumen: "Resumen breve del artículo de este viernes.",
+      //   archivo: "./publicaciones/viernes-02/articulo.html",
+      //   imagen: "./publicaciones/viernes-02/imagenes/portada.jpg"
       // }
     ];
 
-    const contenedor = document.getElementById("lista-publicaciones");
+    const generosDisponibles = [
+      "Todo",
+      "Historia",
+      "Psicología",
+      "Filosofía",
+      "Libros",
+      "Ingeniería"
+    ];
 
-    if (contenedor) {
-      publicaciones.forEach((pub) => {
-        contenedor.innerHTML += `
-          <article class="story-card">
+    let generoActivo = "Todo";
+
+    // 1. Actualizar Reportaje Destacado automáticamente con el último artículo de "viernes"
+    function renderDestacado() {
+      const box = document.getElementById("destacado-viernes");
+      if (!box) return;
+
+      const articulosViernes = publicaciones.filter((p) => p.tipo === "viernes");
+      const destacado = articulosViernes.length > 0
+        ? [...articulosViernes].sort((a, b) => (b.viernesNum || 0) - (a.viernesNum || 0))[0]
+        : publicaciones[0];
+
+      if (!destacado) return;
+
+      box.innerHTML = `
+        <div class="featured-box">
+          <div class="featured-img-wrap">
+            <img src="${destacado.imagen}" alt="${destacado.titulo}">
+          </div>
+          <div class="photo-caption">
+            <div>
+              <span class="featured-badge">Reportaje Destacado · Viernes</span>
+              <strong>${destacado.titulo}</strong>
+              <small>${destacado.resumen}</small>
+            </div>
+            <a href="${destacado.archivo}" class="featured-link">Leer edición de viernes →</a>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. Renderizar barra izquierda de géneros con contador
+    function renderGeneros() {
+      const listaGen = document.getElementById("lista-generos");
+      if (!listaGen) return;
+
+      listaGen.innerHTML = "";
+
+      generosDisponibles.forEach((gen) => {
+        const total = gen === "Todo"
+          ? publicaciones.length
+          : publicaciones.filter((p) => Array.isArray(p.generos) && p.generos.includes(gen)).length;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "genre-btn" + (generoActivo === gen ? " active" : "");
+        btn.innerHTML = `<span>${gen}</span><span class="genre-count">${total}</span>`;
+        btn.addEventListener("click", () => {
+          generoActivo = gen;
+          renderGeneros();
+          renderPublicaciones();
+        });
+
+        listaGen.appendChild(btn);
+      });
+    }
+
+    // 3. Renderizar tarjetas en orden de lista (las nuevas arriba)
+    function renderPublicaciones() {
+      const contenedor = document.getElementById("lista-publicaciones");
+      const tituloSec = document.getElementById("titulo-seccion");
+      const contadorSec = document.getElementById("contador-seccion");
+      if (!contenedor) return;
+
+      const filtradas = generoActivo === "Todo"
+        ? publicaciones
+        : publicaciones.filter((p) => Array.isArray(p.generos) && p.generos.includes(generoActivo));
+
+      if (tituloSec) {
+        tituloSec.textContent = generoActivo === "Todo"
+          ? "Publicaciones Recientes"
+          : `Género: ${generoActivo}`;
+      }
+
+      if (contadorSec) {
+        contadorSec.textContent = `${filtradas.length} ${filtradas.length === 1 ? "publicación" : "publicaciones"} · Más recientes arriba`;
+      }
+
+      if (filtradas.length === 0) {
+        contenedor.innerHTML = `
+          <div class="empty-msg">
+            Aún no hay publicaciones en <strong>${generoActivo}</strong>. Haz clic en <strong>Todo</strong> para ver el archivo completo.
+          </div>
+        `;
+        return;
+      }
+
+      contenedor.innerHTML = filtradas.map((pub) => {
+        const esViernes = pub.tipo === "viernes";
+        const etiquetaRitmo = esViernes
+          ? `Viernes${pub.viernesNum ? " #" + String(pub.viernesNum).padStart(2, "0") : ""}`
+          : "Entre semana";
+        const textoGeneros = Array.isArray(pub.generos) ? pub.generos.join(" · ") : "";
+
+        return `
+          <article class="story-card ${esViernes ? "es-viernes" : ""}">
             <div class="story-thumb">
               <img src="${pub.imagen}" alt="${pub.titulo}">
             </div>
             <div class="story-body">
               <div>
-                <span class="tag">${pub.etiqueta}</span>
+                <div class="card-badges">
+                  <span class="tag">${textoGeneros}</span>
+                  <span class="ritmo-pill ${esViernes ? "" : "semana"}">${etiquetaRitmo}</span>
+                </div>
                 <h3>${pub.titulo}</h3>
                 <p>${pub.resumen}</p>
               </div>
@@ -627,8 +774,12 @@
             </div>
           </article>
         `;
-      });
+      }).join("");
     }
+
+    renderDestacado();
+    renderGeneros();
+    renderPublicaciones();
   </script>
 
 </body>
