@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#1b2a3a"/>
+<rect x="150" y="200" width="700" height="320" rx="160" fill="#c8552e"/>
+<rect x="150" y="200" width="700" height="320" rx="160" fill="none" stroke="#f2e8d5" stroke-width="6"/>
+<circle cx="300" cy="360" r="80" fill="#2b2b2b" stroke="#f2e8d5" stroke-width="6"/>
+<circle cx="300" cy="360" r="38" fill="#f4a259"/>
+<rect x="520" y="90" width="70" height="150" fill="#8a97a5"/>
+<path d="M555 90 q-40 -50 10 -80 q60 -35 40 -90" stroke="#f2e8d5" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.85"/>
+<circle cx="700" cy="300" r="46" fill="#f2e8d5"/>
+<path d="M700 300 L728 272" stroke="#c8552e" stroke-width="8" stroke-linecap="round"/>
+<rect x="230" y="520" width="540" height="26" fill="#8a97a5"/>
+<text x="600" y="625" font-family="Georgia, serif" font-size="44" fill="#f2e8d5" text-anchor="middle">100 caballos caldera</text>
+</svg>
